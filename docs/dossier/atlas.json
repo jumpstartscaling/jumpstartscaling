@@ -217,5 +217,55 @@
       ]
     }
   ],
-  "lineage": []
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1133162410,
+    "repository": "jumpstartscaling/jumpstartscaling",
+    "revision": "66286597ae5e7530dc72b26961db1de8b2f807f4",
+    "tree": "bf1f0d658b82c25cef87492c6c0e08d2c3a5a99e",
+    "source": "https://github.com/jumpstartscaling/jumpstartscaling/tree/66286597ae5e7530dc72b26961db1de8b2f807f4",
+    "tracked_paths": 1007,
+    "operations": [
+      {
+        "operation": "Initialize storage at startup",
+        "source": "https://github.com/jumpstartscaling/jumpstartscaling/blob/66286597ae5e7530dc72b26961db1de8b2f807f4/python-api/app/main.py#L22-L22",
+        "folder": "https://github.com/jumpstartscaling/jumpstartscaling/tree/66286597ae5e7530dc72b26961db1de8b2f807f4/python-api/app",
+        "line": 22
+      }
+    ],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification",
+      "Exact-line source review",
+      "Harris evidence tracing"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3",
+      "nl",
+      "sed"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse 66286597ae5e7530dc72b26961db1de8b2f807f4^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only 66286597ae5e7530dc72b26961db1de8b2f807f4 | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Read initialize storage at startup",
+        "command": "git show 66286597ae5e7530dc72b26961db1de8b2f807f4:python-api/app/main.py | nl -ba | sed -n '20,24p'"
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "source review",
+    "deployment_verified": false
+  }
 }
